@@ -8,7 +8,3 @@ class Recipe(models.Model):
     recipe_description = models.TextField()
     recipe_image = models.ImageField(upload_to="recipe")
 
-class Student(models.Model):
-    name = models.CharField(max_length=50)
-    email = models.EmailField()
-    age = models.IntegerField()

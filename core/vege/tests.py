@@ -2,8 +2,9 @@ from tempfile import TemporaryDirectory
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.contrib.auth.models import User
 
-from .models import Receipe
+from .models import Recipe
 
 
 class RecipeViewTests(TestCase):
@@ -12,6 +13,11 @@ class RecipeViewTests(TestCase):
 
         Returns:
         """
+        self.user = User.objects.create_user(
+            username="recipe-tester",
+            password="test-password",
+        )
+        self.client.force_login(self.user)
         self.media_dir = TemporaryDirectory()
         self.addCleanup(self.media_dir.cleanup)
         media_override = override_settings(MEDIA_ROOT=self.media_dir.name)
@@ -45,7 +51,7 @@ class RecipeViewTests(TestCase):
         )
 
         self.assertRedirects(response, "/recipes/")
-        recipe = Receipe.objects.get(recipe_name="Tomato soup")
+        recipe = Recipe.objects.get(recipe_name="Tomato soup")
         self.assertEqual(recipe.recipe_description, "A simple soup")
         self.assertTrue(recipe.recipe_image.name.startswith("recipe/"))
         self.assertTrue(recipe.recipe_image.storage.exists(recipe.recipe_image.name))
@@ -60,5 +66,5 @@ class RecipeViewTests(TestCase):
         )
 
         self.assertRedirects(response, "/recipes/")
-        recipe = Receipe.objects.get(recipe_name="Garden salad")
+        recipe = Recipe.objects.get(recipe_name="Garden salad")
         self.assertFalse(recipe.recipe_image)
