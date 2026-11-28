@@ -33,9 +33,9 @@ In your seed_db() function, Django creates a student and then creates marks for 
 A batch means a group of records processed together.
 Remember: transaction is the tool; transaction.atomic() starts the safe transaction block.
     Args:
-        n:
+        n:create 10 students
 
-    Returns:
+    Returns:put 10 student in the database 
     """
     departments = list(Department.objects.all())
 
